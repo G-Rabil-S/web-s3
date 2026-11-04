@@ -57,6 +57,7 @@ $data_anggota = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?= $row['JK'] ?></td>
                     <td><?= $row['alamat'] ?></td>
                     <td>
+                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-warning">Edit</a>
                         <a href="proses_hapus.php?id=<?= $row['id'] ?>" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
                     </td>
                 </tr>
