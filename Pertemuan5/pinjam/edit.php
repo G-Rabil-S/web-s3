@@ -6,7 +6,7 @@ require "../koneksi.php";
 
 //2.Panggil data lama//
 $id = $_GET['id'];
-$stmt = $pdo->prepare("SELECT * FROM anggota WHERE id = ?");
+$stmt = $pdo->prepare("SELECT * FROM pinjam WHERE id = ?");
 $stmt->execute([$id]);
 $data = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -27,7 +27,7 @@ $data = $stmt->fetch(PDO::FETCH_ASSOC);
     <div class="container">
         <div class="row mt-3">
             <div class="col-md">
-                <h1>Tambah Data Anggota</h1>
+                <h1>Edit Data Peminjaman</h1>
             </div>
         </div>
 
@@ -35,37 +35,56 @@ $data = $stmt->fetch(PDO::FETCH_ASSOC);
         <form action="proses_edit.php" method="POST">
             <input type="hidden" name="id" value="<?= $data['id'] ?>">
             <div class="mb-3 mt-3">
-                <label for="Nama Anggota" class="form-label">Nama Anggota</label>
-                <input type="text" name="nama" value="<?= $data['nama'] ?>" class="form-control" id="Nama Anggota">
+                <label for="Nama Peminjam" class="form-label">Nama Peminjam</label>
+                <input type="text" name="peminjam" value="<?= $data['peminjam'] ?>" class="form-control" id="Nama Peminjam">
             </div>
 
             <div class="mb-3">
-                <label for="Jurusan" class="form-label">Jurusan</label>
-                <input type="text" name="jurusan" value="<?= $data['jurusan'] ?>" class="form-control" id="Jurusan">
+                <label for="Nama Barang" class="form-label">Nama Barang</label>
+                <input type="text" name="nm_barang" value="<?= $data['nm_barang'] ?>" class="form-control" id="Nama Barang">
+            </div>
+
+              <div class="mb-3">
+                <label for="Ruang" class="form-label">Ruang</label>
+                <input type="text" name="ruang" value="<?= $data['ruang'] ?>" class="form-control" id="Ruang">
             </div>
 
             <div class="mb-3">
-                <label for="JK" class="form-label">Jenis Kelamin</label>
+                <label for="Tanggal" class="form-label">Tanggal</label>
+                <input type="date" name="tgl" value="<?= $data['tgl'] ?>" class="form-control" id="Tanggal">
+            </div>
+
+            <div class="mb-3">
+                <label for="Waktu Pinjam" class="form-label">Waktu Pinjam</label>
+                <input type="time" name="jam" value="<?= $data['jam'] ?>" class="form-control" id="Waktu Pinjam">     
+            </div>
+
+            <div class="mb-3">
+                <label for="JK" class="form-label">Status</label>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="JK" value="laki-laki" id="Laki-Laki">
-                    <label class="form-check-label" for="Laki-Laki">
-                        Laki-laki
+                    <input class="form-check-input" type="radio" name="status" value="Dipinjam" id="Dipinjam">
+                    <label class="form-check-label" for="Dipinjam">
+                        Dipinjam
                     </label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="JK" value="perempuan" id="Perempuan">
-                    <label class="form-check-label" for="Perempuan">
-                        Perempuan
+                    <input class="form-check-input" type="radio" name="status" value="Pending" id="Pending">
+                    <label class="form-check-label" for="Pending">
+                        Pending
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="status" value="selesai" id="selesai">
+                    <label class="form-check-label" for="selesai">
+                        Dikembalikan
                     </label>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <label for="Alamat" class="form-label">Alamat</label>
-                <input type="text" name="alamat" value="<?= $data['alamat'] ?>" class="form-control" id="Alamat">
-            </div>
+          
 
             <button type="submit" class="btn btn-primary">Submit</button>
              <a href="index.php" class="btn btn-primary">Kembali</a>

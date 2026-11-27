@@ -69,7 +69,7 @@ require "../koneksi.php";
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="status" value="Dikembalikan" id="Dikembalikan">
+                    <input class="form-check-input" type="radio" name="status" value="selesai" id="Dikembalikan">
                     <label class="form-check-label" for="Dikembalikan">
                         Dikembalikan
                     </label>
